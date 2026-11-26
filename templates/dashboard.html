@@ -1,0 +1,136 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | DataLab{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h2 class="fw-bold">Data Analysis Dashboard</h2>
+
+    <p class="text-muted">
+        Upload, explore and visualize your datasets.
+    </p>
+
+</div>
+
+
+<!-- CSV Upload -->
+<div class="card shadow-sm border-0 p-4 mb-4">
+
+    <h5 class="fw-bold">Upload Dataset</h5>
+
+    <p class="text-muted">
+        Select a CSV file from your computer to begin.
+    </p>
+
+    <form method="POST" enctype="multipart/form-data">
+
+        <div class="row g-3">
+
+            <div class="col-md-9">
+                <input type="file" name="file"
+                       class="form-control" accept=".csv" required>
+            </div>
+
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-primary w-100">
+                    Upload CSV
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+{% if filename %}
+
+    <div class="alert alert-success">
+        Current dataset: <strong>{{ filename }}</strong>
+    </div>
+
+    <!-- Dataset statistics -->
+    <div class="row g-3 mb-4">
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-3">
+                <p class="text-muted mb-1">Total Rows</p>
+                <h3 class="fw-bold">{{ rows }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-3">
+                <p class="text-muted mb-1">Total Columns</p>
+                <h3 class="fw-bold">{{ columns }}</h3>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card dashboard-card p-3">
+                <p class="text-muted mb-1">Missing Values</p>
+                <h3 class="fw-bold">{{ missing }}</h3>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- Analysis options -->
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100 shadow-sm border-0">
+
+                <h5 class="fw-bold">Dataset Preview</h5>
+
+                <p class="text-muted">
+                    Explore records and columns in your dataset.
+                </p>
+
+                <a href="{{ url_for('dataa') }}"
+                   class="btn btn-outline-primary">
+                    View Dataset
+                </a>
+
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card p-4 h-100 shadow-sm border-0">
+
+                <h5 class="fw-bold">Data Visualization</h5>
+
+                <p class="text-muted">
+                    Select columns and create visualizations.
+                </p>
+
+                <a href="{{ url_for('visualization') }}"
+                   class="btn btn-outline-primary">
+                    Generate Graph
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+{% else %}
+
+    <div class="text-center py-5">
+
+        <h5>No dataset uploaded yet</h5>
+
+        <p class="text-muted">
+            Upload your first CSV file to start exploring your data.
+        </p>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

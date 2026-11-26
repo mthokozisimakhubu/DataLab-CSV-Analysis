@@ -1,0 +1,36 @@
+
+# Python virtual environments
+env/
+venv/
+.venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded CSV files
+uploads/*
+!uploads/.gitkeep
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Generated graphs
+static/graph.png
+
+# IDE settings
+.vscode/
+.idea/
+
+# Windows and macOS files
+Thumbs.db
+.DS_Store
+
+# CSV datasets
+*.csv

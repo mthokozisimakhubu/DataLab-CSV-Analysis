@@ -1,0 +1,71 @@
+
+/* General page styling */
+
+body {
+    background-color: #f5f7fb;
+    color: #263445;
+    font-family: Arial, sans-serif;
+}
+
+/* Navbar */
+
+.navbar-brand {
+    font-size: 22px;
+    letter-spacing: 0.5px;
+}
+
+/* Cards */
+
+.card {
+    border-radius: 12px;
+}
+
+.dashboard-card {
+    border: none;
+    border-left: 4px solid #0d6efd;
+    background-color: white;
+    transition: 0.2s;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-3px);
+}
+
+/* Buttons */
+
+.btn {
+    border-radius: 7px;
+    padding: 9px 18px;
+}
+
+/* Forms */
+
+.form-control,
+.form-select {
+    padding: 10px;
+    border-radius: 7px;
+}
+
+/* Dataset tables */
+
+.table {
+    background-color: white;
+    font-size: 14px;
+    vertical-align: middle;
+}
+
+.table th {
+    background-color: #eaf0f8;
+    white-space: nowrap;
+}
+
+.table td {
+    white-space: nowrap;
+}
+
+/* Graph */
+
+img {
+    max-width: 100%;
+    height: auto;
+}

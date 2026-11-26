@@ -1,0 +1,99 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Visualization | DataLab{% endblock %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h2 class="fw-bold">Data Visualization</h2>
+
+    <p class="text-muted">
+        Select dataset columns to explore relationships in your data.
+    </p>
+
+</div>
+
+
+<div class="card shadow-sm border-0 p-4 mb-4">
+
+    <h5 class="fw-bold mb-3">Graph Configuration</h5>
+
+    <form method="POST">
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <label class="form-label">X-Axis</label>
+
+                <select name="x_column" class="form-select" required>
+
+                    {% for column in columns %}
+                        <option value="{{ column }}">{{ column }}</option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">Y-Axis</label>
+
+                <select name="y_column" class="form-select" required>
+
+                    {% for column in columns %}
+                        <option value="{{ column }}">{{ column }}</option>
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <label class="form-label">Graph Type</label>
+
+                <select name="graph_type" class="form-select">
+
+                    <option value="line">Line Graph</option>
+                    <option value="scatter">Scatter Plot</option>
+                    <option value="bar">Bar Chart</option>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn btn-primary mt-4">
+            Generate Visualization
+        </button>
+
+    </form>
+
+</div>
+
+
+{% if graph %}
+
+    <div class="card shadow-sm border-0 p-3">
+
+        <h5 class="fw-bold">Generated Graph</h5>
+
+        <div class="text-center">
+
+            <img src="{{ url_for('static', filename='graph.png') }}"
+                 class="img-fluid" alt="Generated Data Graph">
+
+        </div>
+
+    </div>
+
+{% endif %}
+
+{% endblock %}
